@@ -181,6 +181,22 @@ $nestedQuery->innerHits(
 );
 ```
 
+#### `QueryStringQuery`
+
+[https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html)
+
+```php
+\Spatie\ElasticsearchQueryBuilder\Queries\QueryStringQuery::create('(new york city) OR (big apple)', ['title^2', 'body'], defaultOperator: 'AND');
+```
+
+#### `SimpleQueryStringQuery`
+
+[https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-simple-query-string-query.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-simple-query-string-query.html)
+
+```php
+\Spatie\ElasticsearchQueryBuilder\Queries\SimpleQueryStringQuery::create('"fried eggs" +(eggplant | potato) -frittata', ['title', 'body']);
+```
+
 #### `RangeQuery`
 
 [https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html)
