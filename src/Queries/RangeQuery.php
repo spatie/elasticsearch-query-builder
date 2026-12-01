@@ -12,6 +12,14 @@ class RangeQuery implements Query
 
     protected null | int | float | string $gt = null;
 
+    protected ?string $format = null;
+
+    protected ?string $timeZone = null;
+
+    protected ?float $boost = null;
+
+    protected ?string $relation = null;
+
     public static function create(string $field): self
     {
         return new self($field);
@@ -49,6 +57,35 @@ class RangeQuery implements Query
         return $this;
     }
 
+    public function format(?string $format): self
+    {
+        $this->format = $format;
+
+        return $this;
+    }
+
+    public function timeZone(?string $timeZone): self
+    {
+        $this->timeZone = $timeZone;
+
+        return $this;
+    }
+
+    public function boost(?float $boost): self
+    {
+        $this->boost = $boost;
+
+        return $this;
+    }
+
+    /** One of INTERSECTS, CONTAINS, WITHIN (range fields only). */
+    public function relation(?string $relation): self
+    {
+        $this->relation = $relation;
+
+        return $this;
+    }
+
     public function toArray(): array
     {
         $parameters = [];
@@ -67,6 +104,12 @@ class RangeQuery implements Query
 
         if ($this->gte !== null) {
             $parameters['gte'] = $this->gte;
+        }
+
+        foreach (['format' => $this->format, 'time_zone' => $this->timeZone, 'boost' => $this->boost, 'relation' => $this->relation] as $key => $value) {
+            if ($value !== null) {
+                $parameters[$key] = $value;
+            }
         }
 
         return [
