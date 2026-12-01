@@ -367,6 +367,22 @@ The following query types are available:
 \Spatie\ElasticsearchQueryBuilder\Aggregations\SumAggregation::create('sum_price', 'price');
 ```
 
+#### `StatsAggregation`
+
+[https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-stats-aggregation.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-stats-aggregation.html)
+
+```php
+\Spatie\ElasticsearchQueryBuilder\Aggregations\StatsAggregation::create('price_stats', 'price');
+```
+
+#### `ValueCountAggregation`
+
+[https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-valuecount-aggregation.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-valuecount-aggregation.html)
+
+```php
+\Spatie\ElasticsearchQueryBuilder\Aggregations\ValueCountAggregation::create('types_count', 'type');
+```
+
 #### `NestedAggregation`
 
 [https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-nested-aggregation.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-nested-aggregation.html)
