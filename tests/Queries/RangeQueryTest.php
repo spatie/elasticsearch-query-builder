@@ -275,4 +275,35 @@ class RangeQueryTest extends TestCase
             ],
         ], $query->toArray());
     }
+
+    public function testSettingNullRemovesOptions(): void
+    {
+        $query = RangeQuery::create('created_at')
+            ->gte('2024-01-01')
+            ->format('yyyy-MM-dd')
+            ->timeZone('Europe/Brussels')
+            ->boost(2.0)
+            ->relation('WITHIN')
+            ->format(null)
+            ->timeZone(null)
+            ->boost(null)
+            ->relation(null);
+
+        self::assertSame([
+            'range' => [
+                'created_at' => ['gte' => '2024-01-01'],
+            ],
+        ], $query->toArray());
+    }
+
+    public function testWithZeroBoost(): void
+    {
+        $query = RangeQuery::create('price')->gte(0)->boost(0.0);
+
+        self::assertSame([
+            'range' => [
+                'price' => ['gte' => 0, 'boost' => 0.0],
+            ],
+        ], $query->toArray());
+    }
 }
