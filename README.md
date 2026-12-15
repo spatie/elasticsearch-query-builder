@@ -191,7 +191,7 @@ $nestedQuery->innerHits(
     ->lte(1337);
 ```
 
-Date ranges can also set `format()`, `timeZone()`, `boost()` and `relation()`:
+For date fields, use `format()` to specify the date format and `timeZone()` to interpret the bounds in a time zone:
 
 ```php
 \Spatie\ElasticsearchQueryBuilder\Queries\RangeQuery::create('created_at')
@@ -199,6 +199,10 @@ Date ranges can also set `format()`, `timeZone()`, `boost()` and `relation()`:
     ->format('dd/MM/yyyy')
     ->timeZone('+01:00');
 ```
+
+Use `boost()` to adjust the query's relevance score. For range fields, `relation()` accepts `INTERSECTS` (the Elasticsearch default), `CONTAINS` or `WITHIN`.
+
+These options are omitted unless set. Pass `null` to remove a previously set option.
 
 #### `RegexpQuery`
 
