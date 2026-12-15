@@ -253,4 +253,26 @@ class RangeQueryTest extends TestCase
             ],
         ], $query->toArray());
     }
+
+    public function testWithDateOptions(): void
+    {
+        $query = RangeQuery::create('created_at')
+            ->gte('01/01/2024')
+            ->format('dd/MM/yyyy')
+            ->timeZone('+01:00')
+            ->boost(2.0)
+            ->relation('WITHIN');
+
+        self::assertEquals([
+            'range' => [
+                'created_at' => [
+                    'gte' => '01/01/2024',
+                    'format' => 'dd/MM/yyyy',
+                    'time_zone' => '+01:00',
+                    'boost' => 2.0,
+                    'relation' => 'WITHIN',
+                ],
+            ],
+        ], $query->toArray());
+    }
 }

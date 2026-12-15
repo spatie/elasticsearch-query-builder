@@ -191,6 +191,15 @@ $nestedQuery->innerHits(
     ->lte(1337);
 ```
 
+Date ranges can also set `format()`, `timeZone()`, `boost()` and `relation()`:
+
+```php
+\Spatie\ElasticsearchQueryBuilder\Queries\RangeQuery::create('created_at')
+    ->gte('01/01/2024')
+    ->format('dd/MM/yyyy')
+    ->timeZone('+01:00');
+```
+
 #### `RegexpQuery`
 
 [https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-regexp-query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-regexp-query)
