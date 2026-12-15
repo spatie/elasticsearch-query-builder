@@ -2,6 +2,19 @@
 
 All notable changes to `elasticsearch-query-builder` will be documented in this file.
 
+## 3.12.0 - 2026-12-15
+
+### What's Changed
+
+* Add `StatsAggregation` and `ValueCountAggregation` by @chirag-techrayslabs in https://github.com/spatie/elasticsearch-query-builder/pull/86
+* Add optional date format, time zone, boost and relation settings to `RangeQuery` by @chirag-techrayslabs in https://github.com/spatie/elasticsearch-query-builder/pull/88
+* Test clearing range options with `null` and preserving a zero boost in https://github.com/spatie/elasticsearch-query-builder/pull/90
+* Clarify the range query options in the documentation.
+
+Existing range query output is unchanged when the new options are not set.
+
+**Full Changelog**: https://github.com/spatie/elasticsearch-query-builder/compare/3.11.0...3.12.0
+
 ## 3.11.0 - 2026-07-30
 
 ### What's Changed
