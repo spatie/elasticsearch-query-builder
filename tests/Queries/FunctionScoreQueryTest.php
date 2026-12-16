@@ -40,4 +40,32 @@ class FunctionScoreQueryTest extends TestCase
             'boost' => 2.0,
         ]], $query->toArray());
     }
+
+    public function testZeroValuesAndClearingOptions(): void
+    {
+        $query = FunctionScoreQuery::create(TermQuery::create('status', 'active'))
+            ->addFunction(['weight' => 5])
+            ->boostMode('sum')
+            ->scoreMode('max')
+            ->maxBoost(0.0)
+            ->minScore(0.0)
+            ->boost(0.0);
+
+        self::assertSame(['function_score' => [
+            'query' => ['term' => ['status' => 'active']],
+            'functions' => [['weight' => 5]],
+            'boost_mode' => 'sum',
+            'score_mode' => 'max',
+            'max_boost' => 0.0,
+            'min_score' => 0.0,
+            'boost' => 0.0,
+        ]], $query->toArray());
+
+        $query->boostMode(null)->scoreMode(null)->maxBoost(null)->minScore(null)->boost(null);
+
+        self::assertSame(['function_score' => [
+            'query' => ['term' => ['status' => 'active']],
+            'functions' => [['weight' => 5]],
+        ]], $query->toArray());
+    }
 }
