@@ -187,9 +187,13 @@ $nestedQuery->innerHits(
 
 ```php
 \Spatie\ElasticsearchQueryBuilder\Queries\FunctionScoreQuery::create(\Spatie\ElasticsearchQueryBuilder\Queries\MatchQuery::create('title', 'php'))
-    ->addFunction(['field_value_factor' => ['field' => 'likes', 'modifier' => 'log1p']])
+    ->addFunction(['field_value_factor' => ['field' => 'likes', 'modifier' => 'log1p', 'missing' => 0]])
     ->boostMode('sum');
 ```
+
+The `missing` value treats documents without a `likes` field as having zero likes.
+
+The wrapper scores only the query passed to it. To score several clauses together, combine them in a `BoolQuery` first and pass that query to `FunctionScoreQuery::create()`. Queries already added to a `Builder` are not wrapped automatically.
 
 #### `RangeQuery`
 
