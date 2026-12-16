@@ -181,6 +181,16 @@ $nestedQuery->innerHits(
 );
 ```
 
+#### `FunctionScoreQuery`
+
+[https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html)
+
+```php
+\Spatie\ElasticsearchQueryBuilder\Queries\FunctionScoreQuery::create(\Spatie\ElasticsearchQueryBuilder\Queries\MatchQuery::create('title', 'php'))
+    ->addFunction(['field_value_factor' => ['field' => 'likes', 'modifier' => 'log1p']])
+    ->boostMode('sum');
+```
+
 #### `RangeQuery`
 
 [https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-range-query.html)
