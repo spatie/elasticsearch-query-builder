@@ -2,6 +2,15 @@
 
 All notable changes to `elasticsearch-query-builder` will be documented in this file.
 
+## 3.13.0 - 2026-12-16
+
+### What's Changed
+
+* Add `FunctionScoreQuery` for adjusting result ranking with score functions by @chirag-techrayslabs in https://github.com/spatie/elasticsearch-query-builder/pull/89
+* Test zero-valued function score options and clearing options with `null`, document a missing-value fallback, and clarify which query the wrapper scores in https://github.com/spatie/elasticsearch-query-builder/pull/91
+
+**Full Changelog**: https://github.com/spatie/elasticsearch-query-builder/compare/3.12.0...3.13.0
+
 ## 3.12.0 - 2026-12-15
 
 ### What's Changed
